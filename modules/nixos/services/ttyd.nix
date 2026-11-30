@@ -17,6 +17,9 @@ in
         "tailscaled.service"
       ];
       wants = [ "network-online.target" ];
+      # a tailscaled restart recreates tailscale0; ttyd stays bound to the old
+      # interface index and refuses every connection until it is restarted too
+      partOf = [ "tailscaled.service" ];
       wantedBy = [ "multi-user.target" ];
       path = [
         "/run/current-system/sw"
