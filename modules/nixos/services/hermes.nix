@@ -51,34 +51,20 @@ in
           # CALDAV_* for the calendar skill (radicale user "hermes":
           # read on osbm's collections, write on osbm/hermes-agenda)
           config.age.secrets.radicale-hermes-env.path
-          # DEEPSEEK_API_KEY: deepseek is the only provider hermes uses
-          config.age.secrets.deepseek-env.path
+          # provider keys only — which model runs is picked at runtime
+          config.age.secrets.deepseek-env.path # DEEPSEEK_API_KEY
+          config.age.secrets.anthropic-env.path # ANTHROPIC_API_KEY
         ];
-        # nix-managed keys win over TUI edits on every activation
-        settings = {
-          # no Anthropic models in hermes (osbm's call, 2026-11-16): the Max
-          # OAuth login had silently lapsed and every chat was already running
-          # on the deepseek fallback, while cron jobs pinned to claude just
-          # failed. deepseek-chat / deepseek-reasoner are retired; the API
-          # only accepts v4-pro / v4-flash. `default` is the canonical
-          # model-id key ("model"/"name" are legacy aliases).
-          model = {
-            provider = "deepseek";
-            default = "deepseek-v4-pro";
-          };
-          # same key and balance, but a separate model: keeps chat and cron
-          # alive when v4-pro is overloaded or rate-limited
-          fallback_model = [
-            {
-              provider = "deepseek";
-              model = "deepseek-v4-flash";
-            }
-          ];
-        };
+        # no model/provider pinned here on purpose (osbm's call, 2026-12-01):
+        # nix-managed settings keys win over runtime edits on every activation,
+        # so pinning one would undo `/model` / `hermes model` on each deploy.
+        # The flake only supplies provider API keys; the model choice lives in
+        # $HERMES_HOME/config.yaml and is changed at runtime.
       };
 
       age.secrets.hermes-env.file = ../../../secrets/hermes-env.age;
       age.secrets.deepseek-env.file = ../../../secrets/deepseek-env.age;
+      age.secrets.anthropic-env.file = ../../../secrets/anthropic-env.age;
       age.secrets.duolingo-env.file = ../../../secrets/duolingo-env.age;
       age.secrets.radicale-hermes-env.file = ../../../secrets/radicale-hermes-env.age;
 
@@ -330,6 +316,7 @@ in
           config.age.secrets.duolingo-env.path
           config.age.secrets.radicale-hermes-env.path
           config.age.secrets.deepseek-env.path
+          config.age.secrets.anthropic-env.path
         ];
         # anki seat parity with the agent service (see anki block above)
         extraEnvironment = lib.mkIf config.osbmModules.services.anki-sync-server.enable {

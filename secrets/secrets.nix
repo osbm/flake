@@ -51,6 +51,10 @@ in
     apollo
     osbm
   ];
+  "anthropic-env.age".publicKeys = [
+    apollo
+    osbm
+  ];
   "wanikani-env.age".publicKeys = [
     apollo
     osbm
