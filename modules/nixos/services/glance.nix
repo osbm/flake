@@ -340,6 +340,10 @@
                               url = "https://japanese.todaiinews.com/";
                             }
                             {
+                              title = "Sumiuchi";
+                              url = "https://sumiuchi.com/";
+                            }
+                            {
                               title = "Tae Kim's Guide to Japanese";
                               url = "https://guidetojapanese.org/learn/";
                             }
