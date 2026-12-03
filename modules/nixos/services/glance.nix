@@ -336,6 +336,10 @@
                               url = "https://ankiweb.net";
                             }
                             {
+                              title = "Todaii";
+                              url = "https://japanese.todaiinews.com/";
+                            }
+                            {
                               title = "Tae Kim's Guide to Japanese";
                               url = "https://guidetojapanese.org/learn/";
                             }
