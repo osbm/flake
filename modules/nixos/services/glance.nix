@@ -349,6 +349,58 @@
                             }
                           ];
                         }
+                        {
+                          title = "Japanese YouTube";
+                          links = [
+                            # learner-oriented
+                            {
+                              title = "Comprehensible Japanese";
+                              url = "https://cijapanese.com";
+                            }
+                            {
+                              title = "Japanese with Shun";
+                              url = "https://www.youtube.com/@JapanesewithShun";
+                            }
+                            {
+                              title = "Miku Real Japanese";
+                              url = "https://www.youtube.com/@mikurealjapanese";
+                            }
+                            {
+                              title = "Onomappu";
+                              url = "https://www.youtube.com/@Onomappu";
+                            }
+                            # native
+                            {
+                              title = "Kurzgesagt 日本語";
+                              url = "https://www.youtube.com/@kurzgesagt_jp";
+                            }
+                            {
+                              title = "GENKI LABO";
+                              url = "https://www.youtube.com/@GENKILABO";
+                            }
+                            {
+                              title = "QuizKnock";
+                              url = "https://www.youtube.com/@QuizKnock";
+                            }
+                            {
+                              title = "Kevin's English Room";
+                              url = "https://www.youtube.com/@KevinsEnglishRoom";
+                            }
+                            {
+                              # handle not confirmed; search link instead
+                              title = "Sumo Food";
+                              url = "https://www.youtube.com/results?search_query=二子山部屋+sumo+food";
+                            }
+                            {
+                              title = "HikakinTV";
+                              url = "https://www.youtube.com/@HikakinTV";
+                            }
+                            {
+                              title = "Watercolor by Shibasaki";
+                              url = "https://www.youtube.com/@WatercolorbyShibasaki";
+                            }
+                          ];
+                        }
                       ];
                     }
                   ];
