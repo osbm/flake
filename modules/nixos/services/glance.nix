@@ -344,6 +344,10 @@
                               url = "https://sumiuchi.com/";
                             }
                             {
+                              title = "Japanese Conjugation Practice";
+                              url = "https://baileysnyder.com/jconj/";
+                            }
+                            {
                               title = "Tae Kim's Guide to Japanese";
                               url = "https://guidetojapanese.org/learn/";
                             }
