@@ -21,6 +21,7 @@
       "libcufft"
       "cudnn"
       "cuda_nvrtc"
+      "cuda_nvml_dev"
       "libnpp"
       "nvidia-settings"
     ];
