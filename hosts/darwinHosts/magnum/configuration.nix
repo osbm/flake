@@ -53,7 +53,7 @@
     # ghostty
     kitty
     vscode
-    # libreoffice
+    libreoffice-bin # nixpkgs libreoffice is linux-only; this is the official dmg
     # ungoogled-chromium
     code-cursor
     # claude-code is installed via the native installer (self-updating):
