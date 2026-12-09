@@ -68,7 +68,7 @@ in
         HostKeyAlias = "kiosk.nkolaydepo.com";
         User = "root";
         IdentityFile = "~/.ssh/id_ed25519";
-        ProxyCommand = "/usr/bin/openssl s_client -quiet -verify_quiet -connect 37.148.212.210:443 -servername ssh.nkolaydepo.com";
+        ProxyCommand = "/usr/bin/openssl s_client -quiet -connect 37.148.212.210:443 -servername ssh.nkolaydepo.com 2>/dev/null";
         ServerAliveInterval = 30;
       };
     };
