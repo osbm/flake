@@ -63,6 +63,14 @@ in
       huginn = sshBlockAlgorynth "159.195.69.95";
       huginn-ts = sshBlockAlgorynth "huginn.curl-boga.ts.net";
       puck = sshBlock "puck.curl-boga.ts.net";
+      kiosk443 = {
+        HostName = "kiosk.nkolaydepo.com";
+        HostKeyAlias = "kiosk.nkolaydepo.com";
+        User = "root";
+        IdentityFile = "~/.ssh/id_ed25519";
+        ProxyCommand = "/usr/bin/openssl s_client -quiet -verify_quiet -connect 37.148.212.210:443 -servername ssh.nkolaydepo.com";
+        ServerAliveInterval = 30;
+      };
     };
   };
 }
