@@ -10,11 +10,13 @@
     ./raspberry-pi-5.nix
   ];
 
-  # "kernelboot" (the Pi 5 default) copies the current generation's kernel
-  # AND initrd to /boot/firmware on every switch. Not the generational
-  # "kernel" loader: it keeps a full kernel+initrd+dtbs+overlays copy per
-  # generation, and pochita's FIRMWARE partition is only 128M.
-  boot.loader.raspberry-pi.bootloader = "kernelboot";
+  # Generational loader: each generation gets its own kernel+initrd+dtbs
+  # copy under /boot/firmware/nixos/ (~62M each on the 1G FIRMWARE
+  # partition). Older ones are bootable via os_prefix= in config.txt.
+  boot.loader.raspberry-pi = {
+    bootloader = "kernel";
+    configurationLimit = 6;
+  };
 
   osbmModules = {
     hardware.systemd-boot.enable = false; # Raspberry Pi firmware boots the kernel directly

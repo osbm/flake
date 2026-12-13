@@ -24,13 +24,14 @@
     };
 
     "/boot/firmware" = {
-      device = "/dev/disk/by-uuid/2178-694E";
+      # p3, 1G, at the end of the disk. p1 (128M, label AUTOBOOT) only holds
+      # autoboot.txt with boot_partition=3: 128M could not fit a 6.18 kernel
+      # plus a systemd initrd twice over, which every bootloader switch needs.
+      device = "/dev/disk/by-uuid/A28E-F42B";
       fsType = "vfat";
-      # nofail: don't block boot if vfat codepage modprobe is broken on current nixpkgs
       options = [
         "fmask=0022"
         "dmask=0022"
-        "nofail"
       ];
     };
   };
