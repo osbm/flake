@@ -1,31 +1,19 @@
 {
+  lib,
   pkgs,
   inputs,
   ...
 }:
 {
   imports = [
-    inputs.raspberry-pi-nix.nixosModules.raspberry-pi
-    inputs.raspberry-pi-nix.nixosModules.sd-image
+    ../pochita/raspberry-pi-5.nix
+    inputs.nixos-raspberrypi.nixosModules.sd-image
   ];
-  # bcm2711 for rpi 3, 3+, 4, zero 2 w
-  # bcm2712 for rpi 5
-  # See the docs at:
-  # https://www.raspberrypi.com/documentation/computers/linux_kernel.html#native-build-configuration
-  raspberry-pi-nix.board = "bcm2712";
 
-  # nixpkgs's hardware.deviceTree.enable default reads
-  # config.boot.kernelPackages.kernel.buildDTBs, which raspberry-pi-nix's
-  # kernel doesn't expose. Set it explicitly to bypass the broken default.
-  hardware.deviceTree.enable = true;
-
-  # Same story: system.boot.loader.kernelFile defaults to
-  # config.boot.kernelPackages.kernel.target, which raspberry-pi-nix's kernel
-  # also doesn't expose. "Image" is the aarch64 value the old default used.
-  system.boot.loader.kernelFile = "Image";
-
-  # RPi kernel doesn't have tpm-crb module
-  boot.initrd.systemd.tpm2.enable = false;
+  # The installer profile enables ZFS, whose kernel module would come from
+  # the borrowed vendor kernel package set and its tools from our nixpkgs
+  # (asserted unsupported). Not needed on a rescue card.
+  boot.supportedFilesystems.zfs = lib.mkForce false;
 
   time.timeZone = "America/Chicago";
   users.users.root = {

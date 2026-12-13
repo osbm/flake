@@ -34,9 +34,12 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    raspberry-pi-nix = {
-      url = "github:nix-community/raspberry-pi-nix";
-    };
+    # Pi 5 board support (kernel, firmware, generational bootloader).
+    # Replaces the archived nix-community/raspberry-pi-nix, whose firmware
+    # service only refreshed the initrd when the kernel changed — pochita
+    # booted a stale May-2026 scripted initrd until nixpkgs dropped it.
+    # No nixpkgs follows: its kernel is then served from its own cachix.
+    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -96,7 +99,11 @@
       makeNixosConfig =
         configName:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs outputs; };
+          specialArgs = {
+            inherit inputs outputs;
+            # nixos-raspberrypi's board modules take it as a module argument
+            inherit (inputs) nixos-raspberrypi;
+          };
           modules = [ ./hosts/nixos/${configName}/configuration.nix ];
         };
       nixosConfigNames = builtins.attrNames (builtins.readDir ./hosts/nixos);

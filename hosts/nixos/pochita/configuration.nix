@@ -1,18 +1,23 @@
 {
   config,
   pkgs,
-  inputs,
   ...
 }:
 {
   imports = [
     ./hardware-configuration.nix
     ../../../modules/nixos
-    inputs.raspberry-pi-nix.nixosModules.raspberry-pi
+    ./raspberry-pi-5.nix
   ];
 
+  # "kernelboot" (the Pi 5 default) copies the current generation's kernel
+  # AND initrd to /boot/firmware on every switch. Not the generational
+  # "kernel" loader: it keeps a full kernel+initrd+dtbs+overlays copy per
+  # generation, and pochita's FIRMWARE partition is only 128M.
+  boot.loader.raspberry-pi.bootloader = "kernelboot";
+
   osbmModules = {
-    hardware.systemd-boot.enable = false; # Raspberry Pi uses init-script bootloader
+    hardware.systemd-boot.enable = false; # Raspberry Pi firmware boots the kernel directly
     familyUser.enable = true;
     services = {
       syncthing.enable = true;
@@ -75,16 +80,6 @@
   services.tailscale.useRoutingFeatures = "both";
   services.tailscale.extraUpFlags = [ "--advertise-exit-node" ];
 
-  # nixpkgs's hardware.deviceTree.enable default reads
-  # config.boot.kernelPackages.kernel.buildDTBs, which raspberry-pi-nix's
-  # kernel doesn't expose. Set it explicitly to bypass the broken default.
-  hardware.deviceTree.enable = true;
-
-  # Same story: system.boot.loader.kernelFile now defaults to
-  # config.boot.kernelPackages.kernel.target, which raspberry-pi-nix's kernel
-  # also doesn't expose. "Image" is the aarch64 value the old default used.
-  system.boot.loader.kernelFile = "Image";
-
   # log of shame: osbm blamed nix when he wrote "hostname" instead of "hostName"
 
   environment.systemPackages = [
@@ -95,13 +90,6 @@
       flashrom = pkgs.flashrom.overrideAttrs { doCheck = false; };
     })
   ];
-
-  # The board and wanted kernel version
-  raspberry-pi-nix = {
-    board = "bcm2712";
-    libcamera-overlay.enable = false;
-    #kernel-version = "v6_10_12";
-  };
 
   system.stateVersion = "25.05";
 }
