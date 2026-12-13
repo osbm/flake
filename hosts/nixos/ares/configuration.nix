@@ -10,9 +10,9 @@
   # but inherits nixpkgs' libcamera-0.8-compat.patch, which then fails to apply.
   # Throws as soon as Jovian (or nixpkgs) changes things, so this gets removed.
   nixpkgs.overlays = lib.mkAfter [
-    (final: prev: {
+    (_final: prev: {
       jovianPackages = prev.jovianPackages.overrideScope (
-        jfinal: jprev: {
+        _jfinal: jprev: {
           pipewire =
             let
               isCompatPatch = p: lib.hasSuffix "libcamera-0.8-compat.patch" (toString p);
