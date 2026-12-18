@@ -1,0 +1,23 @@
+{
+  mobile-nixos,
+  fetchFromGitLab,
+  ...
+}:
+
+# mobile-nixos still pins sdm845-6.4-r1 (2023) for this device family; this is
+# the same builder pointed at a current tag of the same kernel fork.
+mobile-nixos.kernel-builder {
+  version = "7.3.7";
+  configfile = ./config.aarch64;
+
+  src = fetchFromGitLab {
+    owner = "sdm845-mainline";
+    repo = "linux";
+    rev = "sdm845-7.3.7-r0";
+    hash = "sha256-ofFTENj9/QAw2eQUGg0gjTc6nudH/QHyMcqhyZ9ZgXg=";
+  };
+
+  # no modules: stage-1 needs none, and the config has every driver built in
+  isModular = false;
+  isCompressed = "gz";
+}

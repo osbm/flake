@@ -72,6 +72,9 @@
     };
   };
 
+  # newer kernel than the one mobile-nixos ships for the sdm845 family
+  mobile.boot.stage-1.kernel.package = lib.mkForce (pkgs.callPackage ./kernel { });
+
   networking.hostName = "artemis";
 
   nixpkgs.system = "aarch64-linux";
