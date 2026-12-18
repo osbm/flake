@@ -42,7 +42,7 @@
   ];
 
   osbmModules = {
-    desktopEnvironment.gnome.enable = true;
+    desktopEnvironment.phosh.enable = true;
     hardware = {
       systemd-boot.enable = false; # Mobile devices use different bootloader
       sound.enable = false; # Using PulseAudio instead, see below
@@ -70,19 +70,6 @@
       };
     };
   };
-
-  services.logind.settings.Login = {
-    HandlePowerKey = "lock";
-  };
-
-  # GNOME overrides logind's HandlePowerKey, so disable its handler
-  programs.dconf.profiles.user.databases = [
-    {
-      settings."org/gnome/settings-daemon/plugins/power" = {
-        power-button-action = "lock-screen";
-      };
-    }
-  ];
 
   networking.hostName = "artemis";
 

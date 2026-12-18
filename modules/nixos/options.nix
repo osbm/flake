@@ -5,6 +5,7 @@
     desktopEnvironment = {
       plasma.enable = lib.mkEnableOption "plasma";
       gnome.enable = lib.mkEnableOption "gnome";
+      phosh.enable = lib.mkEnableOption "phosh (phone shell)";
       niri.enable = lib.mkEnableOption "niri";
       hyprland.enable = lib.mkEnableOption "hyprland";
       # none is true if all above are false, just for easier checks
@@ -14,6 +15,7 @@
           !(
             config.osbmModules.desktopEnvironment.plasma.enable
             || config.osbmModules.desktopEnvironment.gnome.enable
+            || config.osbmModules.desktopEnvironment.phosh.enable
             || config.osbmModules.desktopEnvironment.niri.enable
             || config.osbmModules.desktopEnvironment.hyprland.enable
           );
