@@ -119,12 +119,10 @@ in
       # leaves the input method switched off
       i18n.inputMethod.enable = true;
 
-      # dialer, SMS
+      # dialer. No SMS app yet: chatty pulls in olm, which nixpkgs marks
+      # insecure and refuses to evaluate.
       programs.calls.enable = true;
-      environment.systemPackages = with pkgs; [
-        chatty
-        gnome-console
-      ];
+      environment.systemPackages = [ pkgs.gnome-console ];
     })
 
     # niri desktop environment
