@@ -108,17 +108,19 @@ in
     # Phosh: phone shell (artemis). No display manager: the phosh service
     # owns the seat and shows its own lock screen.
     (lib.mkIf cfg.desktopEnvironment.phosh.enable {
-      services.xserver.desktopManager.phosh = {
+      services.desktopManager.phosh = {
         enable = true;
         user = cfg.defaultUser;
         group = "users";
       };
       services.gnome.gnome-keyring.enable = true;
       programs.dconf.enable = true;
+      # the phosh module picks ibus (its on-screen keyboard needs it) but
+      # leaves the input method switched off
+      i18n.inputMethod.enable = true;
 
-      # dialer, SMS, haptic/LED feedback
+      # dialer, SMS
       programs.calls.enable = true;
-      programs.feedbackd.enable = true;
       environment.systemPackages = with pkgs; [
         chatty
         gnome-console

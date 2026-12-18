@@ -25,7 +25,8 @@
         # LC_ALL = "en_US.UTF-8";
       };
 
-      inputMethod = {
+      # phosh brings its own input method (ibus), see desktop-environment.nix
+      inputMethod = lib.mkIf (!config.osbmModules.desktopEnvironment.phosh.enable) {
         type = "fcitx5";
         enable = !config.osbmModules.desktopEnvironment.none;
         fcitx5.addons =
