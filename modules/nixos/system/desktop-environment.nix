@@ -123,6 +123,14 @@ in
       # insecure and refuses to evaluate.
       programs.calls.enable = true;
       environment.systemPackages = [ pkgs.gnome-console ];
+
+      # calls is not in the binary cache for aarch64, and its test suite runs
+      # bwrap, which cannot create a user namespace inside the nix sandbox
+      nixpkgs.overlays = [
+        (_final: prev: {
+          calls = prev.calls.overrideAttrs { doCheck = false; };
+        })
+      ];
     })
 
     # niri desktop environment
