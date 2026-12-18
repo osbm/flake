@@ -299,6 +299,11 @@
                           url = "https://ares.term.osbm.dev";
                           icon = "mdi:console";
                         }
+                        {
+                          title = "artemis";
+                          url = "https://artemis.term.osbm.dev";
+                          icon = "mdi:console";
+                        }
                       ];
                     }
                   ];

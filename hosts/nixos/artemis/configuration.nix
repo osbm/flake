@@ -56,6 +56,7 @@
     ];
 
     services = {
+      ttyd.enable = true;
       # Backup client - pulls vaultwarden backup from apollo
       syncthing.enable = true;
       backup-client = {
