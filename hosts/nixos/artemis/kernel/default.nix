@@ -1,6 +1,7 @@
 {
   mobile-nixos,
   fetchFromGitLab,
+  python3,
   ...
 }:
 
@@ -16,6 +17,10 @@ mobile-nixos.kernel-builder {
     rev = "sdm845-7.3.7-r0";
     hash = "sha256-ofFTENj9/QAw2eQUGg0gjTc6nudH/QHyMcqhyZ9ZgXg=";
   };
+
+  # the msm display driver generates its register headers with python
+  # (since 6.10); the mobile-nixos builder predates that
+  nativeBuildInputs = [ python3 ];
 
   # no modules: stage-1 needs none, and the config has every driver built in
   isModular = false;
