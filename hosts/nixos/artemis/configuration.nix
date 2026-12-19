@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   pkgs,
   lib,
@@ -82,6 +83,26 @@
     power-button-action='suspend'
     sleep-inactive-ac-type='nothing'
   '';
+
+  # newer kernel than the one mobile-nixos ships for the sdm845 family
+  mobile.boot.stage-1.kernel.package = lib.mkForce (pkgs.callPackage ./kernel { });
+
+  # ...and the firmware layout that kernel expects
+  mobile.device.firmware = lib.mkForce (pkgs.callPackage ./firmware.nix { });
+
+  # Replaces the sdm845 family's stage-1 firmware, which drops modem.mbn with
+  # a glob that only matches the old directory layout.
+  mobile.boot.stage-1.firmware = lib.mkForce [
+    (pkgs.runCommand "initrd-firmware" { } ''
+      cp -vrf ${config.mobile.device.firmware} $out
+      chmod -R +w $out
+      # big file, fills and breaks stage-1; the modem starts in stage-2
+      find $out -name modem.mbn -delete
+
+      # extra a630 firmware from linux-firmware
+      cp -vf ${pkgs.linux-firmware}/lib/firmware/qcom/{a630_sqe.fw,a630_gmu.bin} $out/lib/firmware/qcom
+    '')
+  ];
 
   networking.hostName = "artemis";
 
