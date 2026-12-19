@@ -119,29 +119,6 @@ in
       # leaves the input method switched off
       i18n.inputMethod.enable = true;
 
-      # Lock screen code. Phosh's lock screen only has a number pad and asks
-      # PAM, so an account password with letters cannot be typed there. Accept
-      # a separate code as well: its sha256 is read from ~/.config/phosh-pin
-      # (kept out of this repository); the account password still works.
-      security.pam.services.phosh.rules.auth.pin = {
-        order = config.security.pam.services.phosh.rules.auth.unix.order - 100;
-        control = "sufficient";
-        modulePath = "${pkgs.linux-pam}/lib/security/pam_exec.so";
-        args = [
-          "expose_authtok"
-          "quiet"
-          "${pkgs.writeShellScript "phosh-pin-check" ''
-            # pam_exec hands over the typed code on stdin
-            pin=$(${pkgs.coreutils}/bin/tr -d '\0\n')
-            home=$(${pkgs.getent}/bin/getent passwd "$PAM_USER" | ${pkgs.coreutils}/bin/cut -d: -f6)
-            [ -n "$pin" ] && [ -r "$home/.config/phosh-pin" ] || exit 1
-            want=$(${pkgs.coreutils}/bin/head -c 64 "$home/.config/phosh-pin")
-            got=$(printf %s "$pin" | ${pkgs.coreutils}/bin/sha256sum | ${pkgs.coreutils}/bin/cut -c1-64)
-            [ "$got" = "$want" ]
-          ''}"
-        ];
-      };
-
       # dialer. No SMS app yet: chatty pulls in olm, which nixpkgs marks
       # insecure and refuses to evaluate.
       programs.calls.enable = true;
