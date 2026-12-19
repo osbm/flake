@@ -104,6 +104,36 @@
     '')
   ];
 
+  # Reboot or power-off with the DSPs (modem, audio, compute, sensors) still
+  # running ends in Qualcomm crash-dump mode; with them stopped by hand first,
+  # the phone restarted cleanly (tested 2026-12-19). Stop them early in
+  # shutdown, in the order of that test. Ordered after the modem's helper
+  # services, so this ExecStop runs while those are still up.
+  systemd.services.stop-dsps = {
+    description = "Stop the DSPs before reboot or power-off";
+    wantedBy = [ "multi-user.target" ];
+    after = [
+      "rmtfs.service"
+      "qrtr-ns.service"
+      "pd-mapper.service"
+      "tqftpserv.service"
+    ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.coreutils}/bin/true";
+      ExecStop = pkgs.writeShellScript "stop-dsps" ''
+        for r in /sys/class/remoteproc/remoteproc*; do
+          if [ "$(cat "$r/state")" = running ]; then
+            echo "stopping $(cat "$r/name")"
+            echo stop > "$r/state" || true
+          fi
+        done
+      '';
+      TimeoutStopSec = 30;
+    };
+  };
+
   networking.hostName = "artemis";
 
   nixpkgs.system = "aarch64-linux";
