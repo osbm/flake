@@ -6,9 +6,11 @@
 #     ./update-config.sh <unpacked kernel source> <work dir>
 #
 # The current config.aarch64 is carried over with olddefconfig, the tree's own
-# sdm845 and pmos fragments and ./extra.config are merged on top, every module
-# is turned into a built-in, and dt2cfg.py lists hardware of the device tree
-# that is still left without a driver.
+# sdm845 fragment (its modules as built-ins) and ./extra.config are merged on
+# top, any module left over is switched off, and dt2cfg.py lists hardware of
+# the device tree that is still left without a driver. Kept lean on purpose:
+# a 67 MB (unpacked) kernel with every module built in did not boot, the
+# suspected cause being a 64 MiB limit in the bootloader.
 #
 # The result (<work dir>/o/.config) is not yet in the form the mobile-nixos
 # builder accepts: copy it over config.aarch64, build
@@ -31,13 +33,12 @@ cp "$here/config.aarch64" "$work/o/.config"
 chmod u+w "$work/o/.config"
 mk olddefconfig
 
-for f in sdm845 pmos; do
-  sed 's/=m$/=y/' "$src/arch/arm64/configs/$f.config" >"$work/$f.frag"
-done
+sed 's/=m$/=y/' "$src/arch/arm64/configs/sdm845.config" >"$work/sdm845.frag"
 bash "$src/scripts/kconfig/merge_config.sh" -m -O "$work/o" "$work/o/.config" \
-  "$work/sdm845.frag" "$work/pmos.frag" "$here/extra.config" >"$work/merge.log" 2>&1
+  "$work/sdm845.frag" "$here/extra.config" >"$work/merge.log" 2>&1
 mk olddefconfig
-mk mod2yesconfig
+sed -i 's/=m$/=n/' "$work/o/.config"
+mk olddefconfig
 
 mk "qcom/$(basename "$dtb")"
 python3 "$here/dt2cfg.py" "$src" "$work/o/$dtb" "$work/o/.config" "$work/o/scripts/dtc/dtc"
