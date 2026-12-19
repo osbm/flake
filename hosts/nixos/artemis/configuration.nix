@@ -42,7 +42,7 @@
   ];
 
   osbmModules = {
-    desktopEnvironment.phosh.enable = true;
+    desktopEnvironment.gnome.enable = true;
     hardware = {
       systemd-boot.enable = false; # Mobile devices use different bootloader
       sound.enable = false; # Using PulseAudio instead, see below
@@ -71,6 +71,17 @@
       };
     };
   };
+
+  # Schema defaults, so they also reach the GDM login screen (which showed the
+  # power-off dialog on a power-key press: the old dconf "user" profile never
+  # applied there, and its value "lock-screen" is not a valid action).
+  # Power key = suspend, which locks the screen. Idle suspend only on battery,
+  # so the phone stays reachable while charging.
+  services.desktopManager.gnome.extraGSettingsOverrides = ''
+    [org.gnome.settings-daemon.plugins.power]
+    power-button-action='suspend'
+    sleep-inactive-ac-type='nothing'
+  '';
 
   networking.hostName = "artemis";
 
