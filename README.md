@@ -13,7 +13,7 @@ I may have some tendency on naming my hosts after mythological figures...
 | tartarus | Personal laptop | x86_64-linux |
 | pochita | Raspberry Pi 5 | aarch64-linux |
 | wallfacer | Dell Enterprise server | x86_64-linux |
-| atreus | Work Phone (nix-on-droid) | aarch64-linux |
+| atreus | rooted phone | aarch64-linux |
 | luoji | Personal Phone (nix-on-droid) | aarch64-linux |
 | magnum | Work Laptop (M5 Pro MacBook) | aarch64-darwin |
 | artemis | Oneplus 6 (mobile nixos) | aarch64-linux |
