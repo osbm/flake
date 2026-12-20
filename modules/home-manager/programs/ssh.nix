@@ -30,8 +30,7 @@ in
     settings = {
       ymir = sshBlock "192.168.0.2";
       ymir-ts = sshBlock "ymir.curl-boga.ts.net";
-      atreus = sshBlockDroid "192.168.0.3";
-      atreus-ts = sshBlockDroid "atreus.curl-boga.ts.net";
+      atreus-ts = sshBlock "atreus.curl-boga.ts.net" // { User = "root"; };
       tartarus = sshBlock "192.168.0.4";
       tartarus-ts = sshBlock "tartarus.curl-boga.ts.net";
       pochita = sshBlock "192.168.0.9";
