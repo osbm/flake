@@ -105,6 +105,46 @@ in
 
     })
 
+    # Plasma Mobile: phone shell (artemis). SDDM logs straight in; the
+    # shell's own lock screen (PIN pad) guards the session.
+    (lib.mkIf cfg.desktopEnvironment.plasmaMobile.enable {
+      services = {
+        desktopManager.plasma6.enable = true;
+        displayManager = {
+          sddm.enable = true;
+          sddm.wayland.enable = true;
+          sessionPackages = [ pkgs.kdePackages.plasma-mobile ];
+          defaultSession = "plasma-mobile";
+          autoLogin = {
+            enable = true;
+            user = cfg.defaultUser;
+          };
+        };
+      };
+
+      # auto-rotation and the ambient light sensor
+      hardware.sensor.iio.enable = true;
+
+      environment = {
+        plasma6.excludePackages = with pkgs.kdePackages; [
+          kate
+          konsole
+          krunner
+        ];
+        systemPackages = with pkgs.kdePackages; [
+          plasma-mobile
+          plasma-settings # mobile settings app
+          plasma-keyboard # on-screen keyboard
+          plasma-dialer
+          spacebar # SMS
+          qmlkonsole # terminal
+          angelfish # browser
+          kclock
+          kweather
+        ];
+      };
+    })
+
     # Phosh: phone shell (artemis). No display manager: the phosh service
     # owns the seat and shows its own lock screen.
     (lib.mkIf cfg.desktopEnvironment.phosh.enable {

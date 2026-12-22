@@ -1,0 +1,31 @@
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi	2026-12-22 21:10:02.983811480 +0100
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi	2026-12-22 21:10:03.001812572 +0100
+@@ -911,17 +911,21 @@
+ 	connector {
+ 		compatible = "usb-c-connector";
+ 
+-		/*
+-		* Sink only for now, as the PMI8998 charger doesn't provide
+-		* the VBUS output yet. Switch to the dual power role with
+-		* source PDOs, try-power-role and vbus-supply once it is
+-		* supported.
+-		*/
+-		power-role = "sink";
++		/* dual role: source VBUS from the PMI8998 OTG boost for OTG */
++		power-role = "dual";
++		try-power-role = "sink";
+ 		data-role = "dual";
+ 		self-powered;
+ 
++		vbus-supply = <&pmi8998_vbus>;
++
++		source-pdos = <PDO_FIXED(5000, 1500,
++					 PDO_FIXED_DUAL_ROLE |
++					 PDO_FIXED_USB_COMM |
++					 PDO_FIXED_DATA_SWAP)>;
++
+ 		sink-pdos = <PDO_FIXED(5000, 3000,
++					PDO_FIXED_DUAL_ROLE |
+ 					PDO_FIXED_USB_COMM |
+ 					PDO_FIXED_DATA_SWAP)>;
+ 		op-sink-microwatt = <15000000>;

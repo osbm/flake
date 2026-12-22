@@ -11,6 +11,12 @@ mobile-nixos.kernel-builder {
   version = "7.3.7";
   configfile = ./config.aarch64;
 
+  patches = [
+    # dual-role Type-C connector, VBUS from the PMI8998 OTG boost, so the
+    # port can power OTG devices (card readers, keyboards)
+    ./typec-otg.patch
+  ];
+
   src = fetchFromGitLab {
     owner = "sdm845-mainline";
     repo = "linux";

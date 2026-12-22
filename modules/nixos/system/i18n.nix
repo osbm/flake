@@ -25,20 +25,29 @@
         # LC_ALL = "en_US.UTF-8";
       };
 
-      # phosh brings its own input method (ibus), see desktop-environment.nix
-      inputMethod = lib.mkIf (!config.osbmModules.desktopEnvironment.phosh.enable) {
-        type = "fcitx5";
-        enable = !config.osbmModules.desktopEnvironment.none;
-        fcitx5.addons =
-          with pkgs;
-          [
-            fcitx5-gtk
-            fcitx5-nord # a color theme
-          ]
-          ++ lib.optionals pkgs.stdenv.hostPlatform.isx86 [
-            fcitx5-mozc # Not available on aarch64-linux
-          ];
-      };
+      # the phone shells bring their own input method (phosh: ibus, plasma
+      # mobile: plasma-keyboard), see desktop-environment.nix
+      inputMethod =
+        lib.mkIf
+          (
+            !(
+              config.osbmModules.desktopEnvironment.phosh.enable
+              || config.osbmModules.desktopEnvironment.plasmaMobile.enable
+            )
+          )
+          {
+            type = "fcitx5";
+            enable = !config.osbmModules.desktopEnvironment.none;
+            fcitx5.addons =
+              with pkgs;
+              [
+                fcitx5-gtk
+                fcitx5-nord # a color theme
+              ]
+              ++ lib.optionals pkgs.stdenv.hostPlatform.isx86 [
+                fcitx5-mozc # Not available on aarch64-linux
+              ];
+          };
     };
 
     services.xserver.xkb = {
