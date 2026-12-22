@@ -20,8 +20,10 @@ mobile-nixos.kernel-builder {
   src = fetchFromGitLab {
     owner = "sdm845-mainline";
     repo = "linux";
-    rev = "sdm845-7.3.7-r0";
-    hash = "sha256-ofFTENj9/QAw2eQUGg0gjTc6nudH/QHyMcqhyZ9ZgXg=";
+    # tag sdm845-7.3.7-r0, pinned by commit: upstream re-created the tag
+    # (2026-12-22) and the old hash stopped matching
+    rev = "3271fa7b44a698ccd86f47505afcefac183dac63";
+    hash = "sha256-5ZRipbEl/v+gtp4NL0WsKDN9AidepLj668pbL04joZg=";
   };
 
   # the msm display driver generates its register headers with python
