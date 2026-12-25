@@ -1,38 +1,9 @@
-{ inputs, lib, ... }:
+{ inputs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
     ../../../modules/nixos
     inputs.jovian-nixos.nixosModules.default
-  ];
-
-  # TEMP: Jovian's pipewire 1.6.12 fork already contains the libcamera 0.8 fix,
-  # but inherits nixpkgs' libcamera-0.8-compat.patch, which then fails to apply.
-  # Throws as soon as Jovian (or nixpkgs) changes things, so this gets removed.
-  nixpkgs.overlays = lib.mkAfter [
-    (_final: prev: {
-      jovianPackages = prev.jovianPackages.overrideScope (
-        _jfinal: jprev: {
-          pipewire =
-            let
-              isCompatPatch = p: lib.hasSuffix "libcamera-0.8-compat.patch" (toString p);
-              stillBroken =
-                jprev.pipewire.version == "1.6.12-jupiter0-jovian1"
-                && builtins.any isCompatPatch (jprev.pipewire.patches or [ ]);
-            in
-            if !stillBroken then
-              throw ''
-                ares: the jovian pipewire libcamera-0.8-compat workaround is obsolete
-                (jovian pipewire is now ${jprev.pipewire.version}, or the patch is gone).
-                Remove the overlay in hosts/nixos/ares/configuration.nix.
-              ''
-            else
-              jprev.pipewire.overrideAttrs (old: {
-                patches = builtins.filter (p: !isCompatPatch p) old.patches;
-              });
-        }
-      );
-    })
   ];
 
   osbmModules = {
