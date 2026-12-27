@@ -28,7 +28,7 @@
       font-awesome_5
       roboto
       twitter-color-emoji
-      iosevka
+      iosevka-bin # source build broken by npm in nodejs 27 (2026-12-27)
       dejavu_fonts
     ];
     # fonts.fontconfig = {
