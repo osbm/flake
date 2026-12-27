@@ -1,25 +1,22 @@
 {
-  pkgs,
   lib,
   config,
   ...
 }:
+let
+  cfg = config.osbmModules.hardware.wakeOnLan;
+in
 {
-  config = lib.mkMerge [
-    (lib.mkIf config.osbmModules.hardware.wakeOnLan.enable {
-      networking.interfaces.enp3s0.wakeOnLan.enable = true;
-      # The services doesn't actually work atm, define an additional service
-      # see https://github.com/NixOS/nixpkgs/issues/91352
-      systemd.services.wakeonlan = {
-        description = "Reenable wake on lan every boot";
-        after = [ "network.target" ];
-        serviceConfig = {
-          Type = "simple";
-          RemainAfterExit = "true";
-          ExecStart = "${pkgs.ethtool}/sbin/ethtool -s enp3s0 wol g";
-        };
-        wantedBy = [ "default.target" ];
+  config = lib.mkIf cfg.enable {
+    # Match by MAC: interface names change when PCI devices are added or removed.
+    systemd.network.links."40-wol" = {
+      matchConfig.PermanentMACAddress = cfg.macAddress;
+      linkConfig = {
+        # Only the first matching .link applies, so repeat systemd's default policies.
+        NamePolicy = "keep kernel database onboard slot path";
+        MACAddressPolicy = "persistent";
+        WakeOnLan = "magic";
       };
-    })
-  ];
+    };
+  };
 }
