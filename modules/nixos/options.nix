@@ -407,6 +407,11 @@
           default = false;
           description = "Enable wake-on-LAN support";
         };
+        macAddress = lib.mkOption {
+          type = lib.types.str;
+          example = "04:7c:16:e6:d9:13";
+          description = "Permanent MAC address of the interface to wake on";
+        };
       };
 
       systemd-boot.enable = lib.mkOption {

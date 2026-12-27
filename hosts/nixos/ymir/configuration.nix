@@ -21,7 +21,10 @@
     virtualisation.docker.enable = true;
     hardware = {
       hibernation.enable = false;
-      wakeOnLan.enable = true;
+      wakeOnLan = {
+        enable = true;
+        macAddress = "04:7c:16:e6:d9:13";
+      };
       sound.enable = true;
       nvidia.enable = true;
     };
