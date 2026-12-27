@@ -42,7 +42,8 @@ in
   config = lib.mkIf cfg.enable {
     services.sillytavern = {
       enable = true;
-      inherit configFile;
+      # the module puts this in a tmpfiles rule, which only accepts a string
+      configFile = "${configFile}";
     };
 
     # the unit only sees the /var/lib symlink path, so it would not restart
