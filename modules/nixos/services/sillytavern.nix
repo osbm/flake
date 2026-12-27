@@ -15,14 +15,12 @@ let
     inherit port;
     listen = true;
     browserLaunch.enabled = false;
-    # checked against both the socket ip (apollo) and X-Real-IP (the client)
-    whitelistMode = true;
-    whitelist = [
-      "127.0.0.1"
-      "::1"
-      "100.64.0.0/10"
-      "fd7a:115c:a1e0::/48"
-    ];
+    # open to every tailnet device: the firewall rule below and the nginx
+    # vhost already keep everyone else out. without a whitelist or password
+    # sillytavern refuses to start unless securityOverride is set
+    whitelistMode = false;
+    securityOverride = true;
+    # only the domain (plus localhost/ips), against dns rebinding
     hostWhitelist = {
       enabled = true;
       hosts = [ "sillytavern.osbm.dev" ];
