@@ -27,6 +27,7 @@
     };
     services = {
       ollama.enable = true;
+      sillytavern.enable = true;
       syncthing.enable = true;
       ttyd.enable = true;
 

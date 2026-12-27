@@ -4,6 +4,7 @@
     ./backup-client.nix
     ./backup-server.nix
     ./ollama.nix
+    ./sillytavern.nix
     ./openssh.nix
     ./forgejo.nix
     ./glance.nix

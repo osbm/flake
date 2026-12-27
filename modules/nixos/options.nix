@@ -196,6 +196,7 @@
         };
       };
       ollama.enable = lib.mkEnableOption "ollama";
+      sillytavern.enable = lib.mkEnableOption "sillytavern";
       hermes.enable = lib.mkEnableOption "hermes-agent personal AI agent";
       forgejo.enable = lib.mkEnableOption "forgejo";
       atticd = {
